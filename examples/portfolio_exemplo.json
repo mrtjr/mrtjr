@@ -1,0 +1,66 @@
+[
+  {
+    "ticker": "PETR4",
+    "nome": "Petrobras PN",
+    "classe": "Ações",
+    "quantidade": 100,
+    "preco_medio": 35.50,
+    "data_adicao": "2025-01-22T10:00:00"
+  },
+  {
+    "ticker": "ITUB4",
+    "nome": "Itaú Unibanco PN",
+    "classe": "Ações",
+    "quantidade": 200,
+    "preco_medio": 28.75,
+    "data_adicao": "2025-01-22T10:05:00"
+  },
+  {
+    "ticker": "VALE3",
+    "nome": "Vale ON",
+    "classe": "Ações",
+    "quantidade": 150,
+    "preco_medio": 62.30,
+    "data_adicao": "2025-01-22T10:10:00"
+  },
+  {
+    "ticker": "HASH11",
+    "nome": "FII Hashtag",
+    "classe": "FIIs",
+    "quantidade": 50,
+    "preco_medio": 98.50,
+    "data_adicao": "2025-01-22T10:15:00"
+  },
+  {
+    "ticker": "KNRI11",
+    "nome": "FII Kinea Renda Imobiliária",
+    "classe": "FIIs",
+    "quantidade": 75,
+    "preco_medio": 102.20,
+    "data_adicao": "2025-01-22T10:20:00"
+  },
+  {
+    "ticker": "TESOURO_SELIC",
+    "nome": "Tesouro Selic 2027",
+    "classe": "Renda Fixa",
+    "quantidade": 5,
+    "preco_medio": 12500.00,
+    "data_adicao": "2025-01-22T10:25:00"
+  },
+  {
+    "ticker": "CDB_BANCO",
+    "nome": "CDB 110% CDI",
+    "classe": "Renda Fixa",
+    "quantidade": 1,
+    "preco_medio": 50000.00,
+    "data_adicao": "2025-01-22T10:30:00"
+  },
+  {
+    "ticker": "BTC",
+    "nome": "Bitcoin",
+    "classe": "Criptomoedas",
+    "quantidade": 0.05,
+    "preco_medio": 350000.00,
+    "data_adicao": "2025-01-22T10:35:00"
+  }
+]
