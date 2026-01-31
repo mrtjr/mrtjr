@@ -1,0 +1,320 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Portfolio Investment API",
+    "description": "API para extração de informações de portfólio de investimentos. Use esta API para obter dados do portfólio do usuário, cotações de mercado, análises e simulações.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Servidor local de desenvolvimento"
+    },
+    {
+      "url": "https://seu-dominio.com",
+      "description": "Servidor de produção (substitua pelo seu domínio)"
+    }
+  ],
+  "paths": {
+    "/gpt/context": {
+      "get": {
+        "operationId": "getGptContext",
+        "summary": "Obter contexto completo para análise",
+        "description": "Retorna todo o contexto necessário para fazer análises personalizadas: portfólio, perfil do investidor, métricas e dados de mercado.",
+        "responses": {
+          "200": {
+            "description": "Contexto completo do usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {"type": "boolean"},
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "usuario": {"type": "object"},
+                        "portfolio": {"type": "object"},
+                        "mercado": {"type": "object"},
+                        "instrucoes_gpt": {"type": "string"}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio": {
+      "get": {
+        "operationId": "getPortfolio",
+        "summary": "Listar todos os ativos da carteira",
+        "description": "Retorna a lista completa de ativos da carteira do usuário com ticker, nome, classe, quantidade e preço médio.",
+        "responses": {
+          "200": {
+            "description": "Lista de ativos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {"type": "boolean"},
+                    "data": {"type": "array"},
+                    "count": {"type": "integer"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/summary": {
+      "get": {
+        "operationId": "getPortfolioSummary",
+        "summary": "Resumo analítico do portfólio",
+        "description": "Retorna métricas resumidas: valor total, alocação por classe, scores de risco e diversificação, retorno esperado e comparação com benchmarks.",
+        "responses": {
+          "200": {
+            "description": "Resumo do portfólio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/portfolio/analysis": {
+      "get": {
+        "operationId": "getPortfolioAnalysis",
+        "summary": "Análise completa do portfólio",
+        "description": "Retorna análise detalhada com ativos enriquecidos com preços atuais, variações, métricas de risco e recomendações.",
+        "responses": {
+          "200": {
+            "description": "Análise completa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/market/indices": {
+      "get": {
+        "operationId": "getMarketIndices",
+        "summary": "Cotações dos índices brasileiros",
+        "description": "Retorna cotações atuais de IBOVESPA, IFIX e taxa SELIC.",
+        "responses": {
+          "200": {
+            "description": "Índices de mercado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/market/{ticker}": {
+      "get": {
+        "operationId": "getAssetMarketData",
+        "summary": "Dados de mercado de um ativo",
+        "description": "Retorna preço atual, variação e histórico de preços de um ativo específico.",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "required": true,
+            "description": "Código do ativo (ex: PETR4, VALE3)",
+            "schema": {"type": "string"}
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "description": "Período do histórico: 1d, 5d, 1mo, 3mo, 6mo, 1y",
+            "schema": {"type": "string", "default": "1mo"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dados de mercado do ativo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/market/quote/{ticker}": {
+      "get": {
+        "operationId": "getQuickQuote",
+        "summary": "Cotação rápida de um ativo",
+        "description": "Retorna apenas o preço atual de um ativo.",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "required": true,
+            "description": "Código do ativo",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cotação atual",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search/{ticker}": {
+      "get": {
+        "operationId": "searchAssetInfo",
+        "summary": "Pesquisar informações de um ativo",
+        "description": "Retorna informações detalhadas sobre um ativo: dados da empresa, setor, métricas fundamentalistas.",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "required": true,
+            "description": "Código do ativo para pesquisar",
+            "schema": {"type": "string"}
+          },
+          {
+            "name": "include_fundamentals",
+            "in": "query",
+            "required": false,
+            "description": "Incluir dados fundamentalistas",
+            "schema": {"type": "boolean", "default": true}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Informações do ativo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search/compare": {
+      "get": {
+        "operationId": "compareAssets",
+        "summary": "Comparar múltiplos ativos",
+        "description": "Compara até 10 ativos lado a lado com métricas principais.",
+        "parameters": [
+          {
+            "name": "tickers",
+            "in": "query",
+            "required": true,
+            "description": "Tickers separados por vírgula (ex: PETR4,VALE3,ITUB4)",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comparação de ativos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/simulate/scenario": {
+      "post": {
+        "operationId": "simulateScenario",
+        "summary": "Simular cenário macroeconômico",
+        "description": "Simula impacto de variações de Selic, Dólar e IPCA no portfólio.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "selic_change": {
+                    "type": "number",
+                    "description": "Variação da Selic em pontos percentuais"
+                  },
+                  "dollar_change": {
+                    "type": "number",
+                    "description": "Variação do dólar em %"
+                  },
+                  "ipca_change": {
+                    "type": "number",
+                    "description": "Variação do IPCA em pontos percentuais"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resultado da simulação",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "operationId": "getUserProfile",
+        "summary": "Obter perfil do investidor",
+        "description": "Retorna o perfil de risco e horizonte de investimento do usuário.",
+        "responses": {
+          "200": {
+            "description": "Perfil do usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
